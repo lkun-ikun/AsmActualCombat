@@ -1,7 +1,22 @@
 apply plugin: 'groovy'
 apply plugin: 'maven'
 repositories {
-    jcenter()
+    // jcenter 已停止服务，改用 mavenCentral
+    mavenCentral()
+}
+
+// JitPack 构建时执行的是 publishToMavenLocal（不是 uploadArchives），
+// 这里把 plugin 模块的 maven-publish 产物（java-gradle-plugin 自动创建的 pluginMaven 发布）
+// 的 groupId/artifactId 与本地仓库保持一致，方便两种渠道使用同一套坐标：
+//   com.peakmain:android.plugin:<version>
+// 版本号沿用 upload.gradle 里解析出来的 project.version（JitPack 会传 tag）。
+afterEvaluate {
+    def pluginMavenPublication = publishing.publications.findByName('pluginMaven')
+    if (pluginMavenPublication != null) {
+        pluginMavenPublication.groupId = 'com.peakmain'
+        pluginMavenPublication.artifactId = 'android.plugin'
+        pluginMavenPublication.version = project.version.toString()
+    }
 }
 
 uploadArchives {

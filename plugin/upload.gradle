@@ -1,5 +1,8 @@
 
-version = '1.0.0'
+// 版本优先级：命令行 -Pversion（JitPack 会自动传 tag，如 -Pversion=1.0.1）> 默认 1.0.0
+// 注意 Gradle 未指定时 project.version 的默认值是字符串 "unspecified"，这里要一起排除
+def injectedVersion = project.findProperty('version')
+version = (injectedVersion && injectedVersion != 'unspecified') ? injectedVersion : '1.0.0'
 group = 'io.github.peakmain'
 gradlePlugin {
     plugins {
