@@ -21,7 +21,7 @@ class MethodFieldUtils {
 
 
     public static final String LOG_MANAGER = "com/peakmain/sdk/utils/LogManager"
-    public static final String NEW_METHOD_OWNER = MonitorConfig.replaceClass
+    public static String NEW_METHOD_OWNER = MonitorConfig.DEFAULT_REPLACE_CLASS
     public static final int STATIC_OPCODE = Opcodes.INVOKESTATIC
     /**
      * MonitorHookMethodConfig的属性

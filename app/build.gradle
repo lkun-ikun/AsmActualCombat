@@ -1,15 +1,20 @@
 plugins {
     id 'com.android.application'
-    id 'kotlin-android'
-    id 'com.peakmain.plugin'
+    id 'org.jetbrains.kotlin.android'
 }
+
+// The privacy ASM plugin is built by :plugin and consumed as a published
+// artifact by applications (for example the target35 app). It cannot be
+// applied to this project in the same Gradle build, so this demo app keeps
+// the sample runtime code only.
 android {
-    compileSdkVersion rootProject.ext.android.compileSdkVersion
+    namespace 'com.peakmain.asmactualcombat'
+    compileSdk rootProject.ext.android.compileSdkVersion
 
     defaultConfig {
         applicationId applicationId
-        minSdkVersion rootProject.ext.android.minSdkVersion
-        targetSdkVersion rootProject.ext.android.targetSdkVersion
+        minSdk rootProject.ext.android.minSdkVersion
+        targetSdk rootProject.ext.android.targetSdkVersion
         versionCode rootProject.ext.android.versionCode
         versionName rootProject.ext.android.versionName
         multiDexEnabled true
@@ -37,9 +42,7 @@ android {
         jvmTarget = '1.8'
     }
     buildFeatures {
-        dataBinding {
-            enabled true
-        }
+        dataBinding true
     }
 }
 
@@ -54,16 +57,6 @@ dependencies {
     implementation 'com.github.Peakmain:BasicLibrary:+'
     implementation 'com.github.Peakmain:BasicUI:+'
     implementation 'com.github.bumptech.glide:glide:4.9.0'
-    annotationProcessor "com.android.databinding:compiler:3.1.4"
     implementation(rootProject.ext.dependencies.jpush)
     implementation 'com.qiniu:qiniu-android-sdk:7.3.15'
-}
-monitorPlugin {
-    whiteList = [
-            "com.peakmain.asmactualcombat.utils.TestUtils",
-            "com.peakmain.plugin"
-    ]
-    methodStatus = 1
-    disableStackMapFrame = false
-    interceptPackageName = "com.peakmain"
 }

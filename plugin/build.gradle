@@ -1,25 +1,29 @@
-
 plugins {
-    id 'maven-publish'
+    id 'groovy'
     id 'java-gradle-plugin'
-    id 'com.gradle.plugin-publish' version '0.18.0'
+    id 'maven-publish'
 }
-apply plugin: 'groovy'
-apply plugin: 'maven'
-apply from :'upload.gradle'
-apply from :'local.gradle'
+
+apply from: 'upload.gradle'
+apply from: 'local.gradle'
+
+// The Java class visitor and parameter classes live in src/main/groovy so they
+// can reference the existing Groovy visitors through joint compilation.
 dependencies {
     implementation gradleApi()
     implementation localGroovy()
 
-    implementation 'org.ow2.asm:asm:9.2'
-    implementation 'org.ow2.asm:asm-commons:9.2'
-    implementation 'org.ow2.asm:asm-analysis:9.2'
-    implementation 'org.ow2.asm:asm-util:9.2'
-    implementation 'org.ow2.asm:asm-tree:9.2'
-    compileOnly 'com.android.tools.build:gradle:4.0.1', {
-        exclude group: 'org.ow2.asm'
-    }
+    implementation 'org.ow2.asm:asm:9.7'
+    implementation 'org.ow2.asm:asm-commons:9.7'
+    implementation 'org.ow2.asm:asm-analysis:9.7'
+    implementation 'org.ow2.asm:asm-util:9.7'
+    implementation 'org.ow2.asm:asm-tree:9.7'
+
+    // AGP 8.9.1 provides the Android Components / instrumentation API used by
+    // PeakmainPlugin and PrivacyClassVisitorFactory at build time.
+    compileOnly 'com.android.tools.build:gradle-api:8.9.1'
+    // transformClassesWith accepts a Kotlin Function1 in its Java signature.
+    compileOnly 'org.jetbrains.kotlin:kotlin-stdlib:1.9.25'
 }
 
 repositories {
@@ -27,3 +31,12 @@ repositories {
     mavenCentral()
 }
 
+java {
+    sourceCompatibility = JavaVersion.VERSION_17
+    targetCompatibility = JavaVersion.VERSION_17
+}
+
+tasks.withType(GroovyCompile).configureEach {
+    sourceCompatibility = '17'
+    targetCompatibility = '17'
+}

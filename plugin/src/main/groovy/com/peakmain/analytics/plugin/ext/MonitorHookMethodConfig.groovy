@@ -281,7 +281,6 @@ class MonitorHookMethodConfig {
 
     static void addMethodCalledBean(MethodCalledBean methodCalledBean) {
         for (String desc : methodCalledBean.getMethodDescriptor()) {
-            print("msg : " + methodCalledBean.getMethodOwner() + methodCalledBean.getMethodName() + desc + "\n")
             methodCalledBeans.put(methodCalledBean.getMethodOwner() + methodCalledBean.getMethodName() + desc, methodCalledBean)
         }
     }

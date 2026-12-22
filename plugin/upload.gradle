@@ -1,29 +1,14 @@
-
-// 版本优先级：命令行 -Pversion（JitPack 会自动传 tag，如 -Pversion=1.0.1）> 默认 1.0.0
-// 注意 Gradle 未指定时 project.version 的默认值是字符串 "unspecified"，这里要一起排除
+// 版本优先级：命令行 -Pversion（JitPack 会自动传 tag，如 -Pversion=1.0.3）
+// 默认 1.0.0
 def injectedVersion = project.findProperty('version')
 version = (injectedVersion && injectedVersion != 'unspecified') ? injectedVersion : '1.0.0'
 group = 'io.github.peakmain'
+
 gradlePlugin {
     plugins {
         peakmainPlugin {
             id = 'io.github.peakmain'
             implementationClass = 'com.peakmain.analytics.plugin.PeakmainPlugin'
-        }
-    }
-}
-pluginBundle {
-    // These settings are set for the whole plugin bundle
-    website = 'https://github.com/Peakmain/AsmActualCombat'
-    vcsUrl = 'https://github.com/Peakmain/AsmActualCombat'
-
-    description = 'Peakmain ASM plugin!'
-
-    plugins {
-        peakmainPlugin {
-            // id is captured from java-gradle-plugin configuration
-            displayName = 'com.peakmain.plugin'
-            tags = ['android', 'asm_plugin']
         }
     }
 }
